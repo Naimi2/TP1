@@ -1,4 +1,4 @@
-a = "-3.2 + 4.2 * -2 / ( -1 - 5 )"
+a = "3.2+4.2*-2/(-1-5)"
 
 
 class ShuntingYard:
@@ -6,7 +6,8 @@ class ShuntingYard:
         self.expression = expression
         self.liste1 = list(self.expression)
         self.liste2 = []
-        self.liste4 = []
+        self.liste3 = []
+        self.liste4 = [" "]
         self.output = []
         self.operators = []
 
@@ -14,20 +15,33 @@ class ShuntingYard:
     def tokenise(self):
 
         #gerer les virgules et les nombres négatifs
-        self.liste1.append(" ")
 
+        self.liste1.append(" ")
+        print(self.liste1)
         while len(self.liste1) > 0:
             taken = self.liste1.pop(0)
-            self.liste2.append(taken)
-            if taken == " ":
-                if self.liste2[-1] == " ":
-                    a = ((''.join(self.liste2[:-1])))
+            if taken in ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "."]:
+                self.liste2.append(taken)
+            elif taken in ["+", "*", "/", "(", ")", " "]:
+                if len(self.liste2) > 0:
+                    a = ("".join(self.liste2))
                     self.liste2 = []
-                    print(a)
                     self.liste4.append(a)
+                self.liste4.append(taken)
+            elif taken == "-":
+                if not self.liste2 or self.liste2[-1] in "+-*/( ":
+                    self.liste2.append(taken)
+                else:
+                    a = "".join(self.liste2)
+                    self.liste2 = []
+                    self.liste4.append(a)
+                    self.liste4.append(taken)
+
+                    
 
 
         print(self.liste4)
+
 
         #diviser en deux listes
         while len(self.liste4) > 0:
@@ -64,7 +78,6 @@ class ShuntingYard:
         
         return self.output
 
-
     def resultat(self):
         #resultat de l'opération
         output = self.output
@@ -83,9 +96,12 @@ class ShuntingYard:
                     stack.append(a / b)
             else:
                 stack.append(float(token))
-        print(stack)
-        return stack[0]
+        result = round(stack[0], 2)
+        print(result)
+        return result
+
 
 shunting_yard = ShuntingYard(a)
+
 shunting_yard.tokenise()
 shunting_yard.resultat()
