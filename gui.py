@@ -4,8 +4,10 @@ import shunting_yard as sy
 def notation_postfixe():
     expression = entree1.get()
     shunting_yard = sy.ShuntingYard(expression)
+    reponse1 = shunting_yard.tokenise()
+    print(reponse1)
     #mettre ici le code pour faire le truc postfixe
-    reponse_label.config(text=f"Expression en notation postfixée : {shunting_yard}")
+    reponse_label.config(text=f"Expression en notation postfixée : {reponse1}")
 
 def resultat():
     expression = entree1.get()

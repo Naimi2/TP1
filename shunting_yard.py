@@ -1,4 +1,4 @@
-a = "3.2+4.2*-2/(-1-5)"
+a = "3..2+4.2*-2/(-1-5)"
 
 
 class ShuntingYard:
@@ -36,12 +36,10 @@ class ShuntingYard:
                     self.liste2 = []
                     self.liste4.append(a)
                     self.liste4.append(taken)
-
-                    
-
+            else:
+                raise ValueError(f"Caractère invalide : {taken}")
 
         print(self.liste4)
-
 
         #diviser en deux listes
         while len(self.liste4) > 0:
@@ -82,26 +80,35 @@ class ShuntingYard:
         #resultat de l'opération
         output = self.output
         stack = []
-        for token in output:
-            if token in ["+", "-", "*", "/"]:
-                b = stack.pop()
-                a = stack.pop()
-                if token == "+":
-                    stack.append(a + b)
-                elif token == "-":
-                    stack.append(a - b)
-                elif token == "*":
-                    stack.append(a * b)
-                elif token == "/":
-                    stack.append(a / b)
-            else:
-                stack.append(float(token))
-        result = round(stack[0], 2)
-        print(result)
-        return result
+        try:
+            for token in output:
+                if token in ["+", "-", "*", "/"]:
+                    b = stack.pop()
+                    a = stack.pop()
+                    if token == "+":
+                        stack.append(a + b)
+                    elif token == "-":
+                        stack.append(a - b)
+                    elif token == "*":
+                        stack.append(a * b)
+                    elif token == "/":
+                        stack.append(a / b)
+                else:
+                    stack.append(float(token))
+            result = round(stack[0], 2)
+            print(result)
+            return result
+        except ValueError as e:
+            print(f"Erreur: {e}")
+            return "Veuillez entrer une expression mathématique valide."
+        except ZeroDivisionError:
+            print("Erreur : Division par zéro.")
+            return "Imposssible de diviser par zéro."
+               
 
 
 shunting_yard = ShuntingYard(a)
 
 shunting_yard.tokenise()
 shunting_yard.resultat()
+shunting_yard.__str__()
