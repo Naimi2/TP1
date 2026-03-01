@@ -1,4 +1,4 @@
-a = "3..2+4.2*-2/(-1-5)"
+a = "3$2+4.2*-2/(-1-5"
 
 
 class ShuntingYard:
@@ -37,7 +37,7 @@ class ShuntingYard:
                     self.liste4.append(a)
                     self.liste4.append(taken)
             else:
-                raise ValueError(f"Caractère invalide : {taken}")
+                return "Veuillez entrer une expression mathématique valide."
 
         print(self.liste4)
 
@@ -104,6 +104,9 @@ class ShuntingYard:
         except ZeroDivisionError:
             print("Erreur : Division par zéro.")
             return "Imposssible de diviser par zéro."
+        except IndexError:
+            print("Erreur : Expression mathématique invalide.")
+            return "Caractères invalides ou expression incomplète."
                
 
 
