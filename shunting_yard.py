@@ -1,23 +1,18 @@
-a = "3$2+4.2*-2/(-1-5"
+# exemple d'expression pour tests (contient un caractère invalide)
 
 
 class ShuntingYard:
     def __init__(self, expression):
         self.expression = expression
-        self.liste1 = list(self.expression)
-        self.liste2 = []
-        self.liste3 = []
-        self.liste4 = [" "]
-        self.output = []
-        self.operators = []
-
+        self.liste1 = list(self.expression)  # chars à analyser
+        self.liste2 = []  # buffer pour chiffres
+        self.liste4 = [" "]  # tokens produits
+        self.output = []  # sortie postfixée
+        self.operators = []  # pile d'opérateurs
 
     def tokenise(self):
-
-        #gerer les virgules et les nombres négatifs
-
+        # sépare les chiffres et les opérateurs en tokens, gère les nombres négatifs/décimaux
         self.liste1.append(" ")
-        print(self.liste1)
         while len(self.liste1) > 0:
             taken = self.liste1.pop(0)
             if taken in ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "."]:
@@ -37,13 +32,10 @@ class ShuntingYard:
                     self.liste4.append(a)
                     self.liste4.append(taken)
             else:
-                return "Veuillez entrer une expression mathématique valide."
+                return "Expression mathématique invalide."
 
-        print(self.liste4)
-
-        #diviser en deux listes
+        # algorithme de Shunting Yard pour convertir en notation postfixée
         while len(self.liste4) > 0:
-            
             token = self.liste4.pop(0)
             if token in ["+", "-"]:
                 while len(self.operators) > 0 and self.operators[-1] in ["+", "-", "*", "/"]:
@@ -64,20 +56,16 @@ class ShuntingYard:
                 pass
             else:
                 self.output.append(token)
-            print(self.output)
-            print(self.operators)
-
 
         while len(self.operators) > 0:
             self.output.append(self.operators.pop())
 
         self.output = self.output + self.operators
-        print(self.output)
-        
+
         return self.output
 
     def resultat(self):
-        #resultat de l'opération
+        # calcule le résultat à partir de la liste postfixée
         output = self.output
         stack = []
         try:
@@ -96,22 +84,27 @@ class ShuntingYard:
                 else:
                     stack.append(float(token))
             result = round(stack[0], 2)
-            print(result)
+
             return result
         except ValueError as e:
-            print(f"Erreur: {e}")
-            return "Veuillez entrer une expression mathématique valide."
+            return "Expression mathématique invalide."
         except ZeroDivisionError:
-            print("Erreur : Division par zéro.")
             return "Imposssible de diviser par zéro."
         except IndexError:
-            print("Erreur : Expression mathématique invalide.")
-            return "Caractères invalides ou expression incomplète."
-               
+            return "Expression mathématique invalide."
 
 
-shunting_yard = ShuntingYard(a)
+def tokenize(expression: str) -> list[str]:
+    shunting_yard = ShuntingYard(expression)
+    return shunting_yard.tokenise()
 
-shunting_yard.tokenise()
-shunting_yard.resultat()
-shunting_yard.__str__()
+def infix_to_postfix(tokens: list[str]) -> list[str]:
+    shunting_yard = ShuntingYard("")
+    shunting_yard.liste4 = tokens
+    return shunting_yard.tokenise()
+
+def evaluate_postfix(tokens: list[str]) -> float:
+    shunting_yard = ShuntingYard("")
+    shunting_yard.output = tokens
+    return shunting_yard.resultat()
+
